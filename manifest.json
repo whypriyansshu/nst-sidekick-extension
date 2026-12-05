@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "NST Sidekick",
+  "version": "0.1.0",
+  "description": "A student-built browser toolkit for everyday student problems.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://my.newtonschool.co/*",
+    "https://my.newtonschool.co/playground/code/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
+  "action": {
+    "default_title": "NST Sidekick",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/sidekick-logo.png",
+      "32": "icons/sidekick-logo.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://my.newtonschool.co/*"
+      ],
+      "js": [
+        "features/playground/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/sidekick-logo.png",
+    "32": "icons/sidekick-logo.png",
+    "48": "icons/sidekick-logo.png",
+    "128": "icons/sidekick-logo.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "features/playground/monaco-bridge.js"
+      ],
+      "matches": [
+        "https://my.newtonschool.co/*"
+      ]
+    }
+  ]
+}
